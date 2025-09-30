@@ -1,0 +1,188 @@
+# ================================================================================
+# Shibarium Identity Stack - Issuer Node Network Configuration
+# ================================================================================
+# This configuration enables the Issuer Node to issue and manage credentials
+# on Shibarium networks (Puppynet testnet and Mainnet).
+#
+# IMPORTANT: Update the TODO placeholders with your actual deployed contract addresses.
+# These addresses should match the contracts you deployed using the iden3-contracts.
+# ================================================================================
+
+# Configuring Privado Identity Chain (privado:main) is necessary as identities
+# on the Privado ID Web Wallet and the Privado ID Wallet App are associated to this chain.
+privado:
+  main:
+    contractAddress: 0x3C9acB2205Aa72A05F6D77d708b5Cf85FCa3a896
+    networkURL: https://rpc-mainnet.privado.id
+    defaultGasLimit: 600000
+    confirmationTimeout: 10s
+    confirmationBlockCount: 5
+    receiptTimeout: 600s
+    minGasPrice: 0
+    maxGasPrice: 1000000
+    rpcResponseTimeout: 5s
+    waitReceiptCycleTime: 30s
+    waitBlockCycleTime: 30s
+    gasLess: false
+    rhsSettings:
+      mode: None
+      contractAddress: 0x7dF78ED37d0B39Ffb6d4D527Bb1865Bf85B60f81
+      rhsUrl: https://rhs-staging.polygonid.me
+      chainID: 21000
+      publishingKey: pbkey
+
+# Polygon Amoy testnet configuration (for cross-chain compatibility)
+polygon:
+  amoy:
+    contractAddress: 0x1a4cC30f2aA0377b0c3bc9848766D90cb4404124
+    networkURL: https://rpc-amoy.polygon.technology
+    defaultGasLimit: 600000
+    confirmationTimeout: 10s
+    confirmationBlockCount: 5
+    receiptTimeout: 600s
+    minGasPrice: 0
+    maxGasPrice: 1000000
+    rpcResponseTimeout: 5s
+    waitReceiptCycleTime: 30s
+    waitBlockCycleTime: 30s
+    gasLess: false
+    rhsSettings:
+      mode: None
+      contractAddress: 0x7dF78ED37d0B39Ffb6d4D527Bb1865Bf85B60f81
+      rhsUrl: https://rhs-staging.polygonid.me
+      chainID: 80002
+      publishingKey: pbkey
+
+# ================================================================================
+# SHIBARIUM NETWORKS CONFIGURATION
+# ================================================================================
+
+shibarium:
+  # Puppynet (Shibarium Testnet) - Chain ID: 157
+  # Use this network for testing and development
+  testnet:
+    # State contract address - GIST registry for identity states
+    # TODO: Replace with your deployed State contract address
+    # Current value from addresses.puppynet.json
+    contractAddress: 0xBF2E9797ae55e66Ac6BdbF04859365C6F2155Fc0
+
+    # Puppynet RPC endpoint
+    networkURL: https://puppynet.shibrpc.com
+
+    # Chain ID for Puppynet
+    chainID: 157
+
+    # Network flag for custom blockchain (required for DID method registration)
+    networkFlag: 0b1000_0001
+
+    # DID method (required for custom blockchains)
+    method: iden3
+
+    # Gas and transaction settings
+    defaultGasLimit: 600000
+    confirmationTimeout: 10s
+    confirmationBlockCount: 5
+    receiptTimeout: 600s
+    minGasPrice: 0
+    maxGasPrice: 1000000000  # 1 Gwei max
+    rpcResponseTimeout: 5s
+    waitReceiptCycleTime: 30s
+    waitBlockCycleTime: 30s
+    gasLess: false
+
+    # Reverse Hash Service (RHS) settings for credential revocation
+    rhsSettings:
+      # Mode options: None | OffChain | OnChain | All
+      # Use "OnChain" if you deployed IdentityTreeStore contract
+      mode: OnChain
+
+      # IdentityTreeStore contract for on-chain revocation status
+      # TODO: Verify this matches your deployed IdentityTreeStore address
+      # Current value from addresses.puppynet.json
+      contractAddress: 0xD8c3C751dfB270A77B2023791c818B40E8Aaf578
+
+      # RHS URL for off-chain revocation (if using OffChain or All mode)
+      rhsUrl: https://rhs-staging.polygonid.me
+
+      # Publishing key path (matches env var ISSUER_PUBLISH_KEY_PATH)
+      publishingKey: pbkey
+
+  # Shibarium Mainnet - Chain ID: 109
+  # Production network for live credentials
+  main:
+    # State contract address - GIST registry for identity states
+    # TODO: Deploy State contract to Shibarium mainnet and replace this address
+    contractAddress: 0x0000000000000000000000000000000000000000  # TODO: REPLACE WITH MAINNET STATE CONTRACT
+
+    # Shibarium mainnet RPC endpoint
+    networkURL: https://www.shibrpc.com
+
+    # Chain ID for Shibarium mainnet
+    chainID: 109
+
+    # Network flag for custom blockchain (required for DID method registration)
+    # Must be unique per network - using different flag than testnet
+    networkFlag: 0b1000_0010
+
+    # DID method (required for custom blockchains)
+    method: iden3
+
+    # Gas and transaction settings
+    defaultGasLimit: 600000
+    confirmationTimeout: 10s
+    confirmationBlockCount: 5
+    receiptTimeout: 600s
+    minGasPrice: 0
+    maxGasPrice: 1000000000  # 1 Gwei max
+    rpcResponseTimeout: 5s
+    waitReceiptCycleTime: 30s
+    waitBlockCycleTime: 30s
+    gasLess: false
+
+    # Reverse Hash Service (RHS) settings for credential revocation
+    rhsSettings:
+      # Mode options: None | OffChain | OnChain | All
+      mode: OnChain
+
+      # IdentityTreeStore contract for on-chain revocation status
+      # TODO: Deploy IdentityTreeStore to Shibarium mainnet and replace this address
+      contractAddress: 0x0000000000000000000000000000000000000000  # TODO: REPLACE WITH MAINNET RHS CONTRACT
+
+      # RHS URL for off-chain revocation (if using OffChain or All mode)
+      rhsUrl: https://rhs-staging.polygonid.me
+
+      # Publishing key path (matches env var ISSUER_PUBLISH_KEY_PATH)
+      publishingKey: pbkey
+
+# ================================================================================
+# CONFIGURATION NOTES
+# ================================================================================
+#
+# 1. CONTRACT ADDRESSES:
+#    - State Contract: The main on-chain identity state registry (GIST)
+#    - IdentityTreeStore (RHS): Manages credential revocation trees on-chain
+#
+# 2. RHS MODES:
+#    - None: No revocation support
+#    - OffChain: Revocation status stored off-chain (rhsUrl required)
+#    - OnChain: Revocation status on-chain (contractAddress required)
+#    - All: Both on-chain and off-chain revocation
+#
+# 3. PUPPYNET FAUCET:
+#    - Get testnet BONE tokens from Shibarium team/community
+#    - Required for gas fees when publishing identity states
+#
+# 4. NETWORK FLAGS:
+#    - These are automatically derived from chain ID in the issuer node
+#    - Puppynet (157): Network flag will be auto-calculated
+#    - Mainnet (109): Network flag will be auto-calculated
+#
+# 5. TESTING:
+#    - Start with Puppynet (testnet) for all development and testing
+#    - Only move to mainnet after thorough testing on Puppynet
+#
+# 6. GAS PRICES:
+#    - Adjust maxGasPrice based on network conditions
+#    - Monitor Shibarium block explorers for current gas prices
+#
+# ================================================================================

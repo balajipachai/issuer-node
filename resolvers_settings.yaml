@@ -84,7 +84,7 @@ shibarium:
     confirmationBlockCount: 5
     receiptTimeout: 600s
     minGasPrice: 0
-    maxGasPrice: 1000000000  # 1 Gwei max
+    maxGasPrice: 1000000000 # 1 Gwei max
     rpcResponseTimeout: 5s
     waitReceiptCycleTime: 30s
     waitBlockCycleTime: 30s
@@ -102,6 +102,7 @@ shibarium:
       contractAddress: 0xD8c3C751dfB270A77B2023791c818B40E8Aaf578
 
       # RHS URL for off-chain revocation (if using OffChain or All mode)
+      # TODO: Enable the below one (after running RHS service) when running offchain or All mode
       rhsUrl: https://rhs-staging.polygonid.me
 
       # Publishing key path (matches env var ISSUER_PUBLISH_KEY_PATH)
@@ -112,7 +113,7 @@ shibarium:
   main:
     # State contract address - GIST registry for identity states
     # TODO: Deploy State contract to Shibarium mainnet and replace this address
-    contractAddress: 0x0000000000000000000000000000000000000000  # TODO: REPLACE WITH MAINNET STATE CONTRACT
+    contractAddress: 0x0000000000000000000000000000000000000000 # TODO: REPLACE WITH MAINNET STATE CONTRACT
 
     # Shibarium mainnet RPC endpoint
     networkURL: https://www.shibrpc.com
@@ -133,7 +134,7 @@ shibarium:
     confirmationBlockCount: 5
     receiptTimeout: 600s
     minGasPrice: 0
-    maxGasPrice: 1000000000  # 1 Gwei max
+    maxGasPrice: 1000000000 # 1 Gwei max
     rpcResponseTimeout: 5s
     waitReceiptCycleTime: 30s
     waitBlockCycleTime: 30s
@@ -146,14 +147,13 @@ shibarium:
 
       # IdentityTreeStore contract for on-chain revocation status
       # TODO: Deploy IdentityTreeStore to Shibarium mainnet and replace this address
-      contractAddress: 0x0000000000000000000000000000000000000000  # TODO: REPLACE WITH MAINNET RHS CONTRACT
+      contractAddress: 0x0000000000000000000000000000000000000000 # TODO: REPLACE WITH MAINNET RHS CONTRACT
 
       # RHS URL for off-chain revocation (if using OffChain or All mode)
       rhsUrl: https://rhs-staging.polygonid.me
 
       # Publishing key path (matches env var ISSUER_PUBLISH_KEY_PATH)
       publishingKey: pbkey
-
 # ================================================================================
 # CONFIGURATION NOTES
 # ================================================================================
